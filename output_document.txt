@@ -1,0 +1,41 @@
+1. The system accepts natural language questions from the user.
+
+2. User inputs may contain spelling mistakes, so fuzzy search corrects names automatically.
+
+3. The question is converted into a SQL query based on predefined logic.
+
+4. RBAC (Role-Based Access Control) ensures each user can access only the employee IDs they are allowed to see.
+
+5. The SQL query is wrapped with RBAC filters before execution.
+
+6. The database executes the final SQL safely and securely.
+
+7. The system returns clean JSON output with the question, generated SQL, and results.
+
+8. Error handling covers invalid users, unknown questions, or missing data.
+
+9. The API is tested by sending POST requests with user_id and question.
+
+10. Example inputs include:
+
+    “Show me employees under Lokesh”
+    {
+    "user_id": 201,
+    "question": "Show me employees under Lokesh"
+    }
+
+    “Who took the most leaves in January?”
+    {
+    "user_id": 301,
+    "question": "Who took the most leaves in January?"
+    }
+
+    Misspelled names like “Rithkia” for “Rithika”
+    {
+    "user_id": 201,
+    "question": "employees under rithkia"
+    }
+
+11. The output returns only the data the user is permitted to view according to RBAC.
+
+12. The project demonstrates NLP-to-SQL conversion, fuzzy matching, secure RBAC enforcement, and API-based result delivery.
